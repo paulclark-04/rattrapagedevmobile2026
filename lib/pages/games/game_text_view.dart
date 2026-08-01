@@ -135,29 +135,34 @@ class _GameTextViewState extends State<GameTextView> {
 
   /// Boutons "." et "-" : le symbole est dessiné avec un petit Container
   /// (rond pour le point, rectangle pour le tiret) comme sur les maquettes.
+  /// Désactivé : fond vert foncé et symbole blanc, comme les autres boutons.
   Widget _buildSymbolButton(String symbol) {
     final bool enabled = !_validated;
+    final Color symbolColor = enabled ? AppColors.black : AppColors.white;
 
     return GestureDetector(
       onTap: enabled ? () => _addSymbol(symbol) : null,
       child: Container(
         width: 100.0,
         height: 44.0,
-        color: enabled ? AppColors.primary : AppColors.tertiary,
+        decoration: BoxDecoration(
+          color: enabled ? AppColors.primary : AppColors.tertiary,
+          border: Border.all(color: AppColors.primary),
+        ),
         alignment: Alignment.center,
         child: symbol == '.'
             ? Container(
                 width: 10.0,
                 height: 10.0,
-                decoration: const BoxDecoration(
-                  color: AppColors.black,
+                decoration: BoxDecoration(
+                  color: symbolColor,
                   shape: BoxShape.circle,
                 ),
               )
             : Container(
                 width: 18.0,
                 height: 5.0,
-                color: AppColors.black,
+                color: symbolColor,
               ),
       ),
     );

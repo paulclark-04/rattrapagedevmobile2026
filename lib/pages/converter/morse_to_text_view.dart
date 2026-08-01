@@ -170,10 +170,13 @@ class _MorseToTextViewState extends State<MorseToTextView> {
         const SizedBox(height: 8.0),
         OutlinedBox(
           height: 44.0,
-          child: Text(
-            _morse,
-            maxLines: 1,
-            style: const TextStyle(color: AppColors.white, fontSize: 14.0),
+          // Défilement horizontal pour les longues saisies.
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Text(
+              _morse,
+              style: const TextStyle(color: AppColors.white, fontSize: 14.0),
+            ),
           ),
         ),
         const SizedBox(height: 12.0),
@@ -181,10 +184,12 @@ class _MorseToTextViewState extends State<MorseToTextView> {
         const SizedBox(height: 8.0),
         OutlinedBox(
           height: 44.0,
-          child: Text(
-            _text,
-            maxLines: 1,
-            style: const TextStyle(color: AppColors.white, fontSize: 14.0),
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Text(
+              _text,
+              style: const TextStyle(color: AppColors.white, fontSize: 14.0),
+            ),
           ),
         ),
       ],

@@ -41,6 +41,9 @@ class _TextToMorseViewState extends State<TextToMorseView> {
       return;
     }
 
+    // On arrête une éventuelle lecture en cours avant d'en lancer une autre.
+    await Vibration.cancel();
+
     // Un pattern alterne les temps d'attente et les temps de vibration :
     // [attente, vibration, attente, vibration, ...]
     final List<int> pattern = <int>[];
