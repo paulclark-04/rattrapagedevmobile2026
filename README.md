@@ -17,7 +17,8 @@ Application Flutter qui permet de convertir du texte vers et à partir du code M
 
 - Navigation entre les deux pages avec une barre du bas, et gestion de l'état avec
   des `StatefulWidget` et `setState`.
-- La table Morse est basée sur https://codigomorse.org/en/morse-table.
+- La table Morse est basée sur https://codigomorse.org/en/morse-table
+  (lettres, chiffres et caractères étendus du site : å, ä, é, ñ, ó, ö, ú).
   Pour les caractères accentués français absents de cette table (à, è, ç, ù...),
   j'utilise le code Morse international : à/â = `.--.-`, ç = `-.-..`, è = `.-..-`,
   é/ê/ë = `..-..`, ô = `---.`, ù/û/ü = `..--`, etc.

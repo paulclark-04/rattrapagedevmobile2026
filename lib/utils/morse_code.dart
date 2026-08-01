@@ -64,6 +64,9 @@ class MorseCode {
     'û': '..--',
     'ü': '..--',
     'ñ': '--.--',
+    'å': '.--.-',
+    'ó': '---.',
+    'ú': '..--',
   };
 
   /// Lettres utilisées pour les jeux (sans les chiffres).
@@ -92,7 +95,8 @@ class MorseCode {
   static String textToMorse(String text) {
     final List<String> codes = <String>[];
     for (final String character in text.trim().toLowerCase().split('')) {
-      if (character == ' ') {
+      if (character.trim().isEmpty) {
+        // Espace, retour à la ligne... : séparateur de mots.
         if (codes.isNotEmpty && codes.last != '/') {
           codes.add('/');
         }
@@ -100,6 +104,12 @@ class MorseCode {
         codes.add(table[character]!);
       }
     }
+
+    // Pas de séparateur de mots tout seul à la fin.
+    if (codes.isNotEmpty && codes.last == '/') {
+      codes.removeLast();
+    }
+
     return codes.join(' ');
   }
 
