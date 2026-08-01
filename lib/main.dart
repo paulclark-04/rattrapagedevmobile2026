@@ -13,7 +13,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Morse',
       theme: ThemeData(
         fontFamily: 'SpaceGrotesk',
         colorScheme: .fromSeed(
